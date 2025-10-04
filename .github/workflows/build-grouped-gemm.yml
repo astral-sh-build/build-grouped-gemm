@@ -1,7 +1,7 @@
 name: Grouped GEMM
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 on:
@@ -14,6 +14,8 @@ on:
         required: true
         default: "v0.3.0"
         type: string
+  release:
+    types: [created]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref_name }}-${{ github.event.pull_request.number || github.sha }}
@@ -24,7 +26,7 @@ jobs:
     name: Build Wheel
     runs-on: gpu
     env:
-      GROUPED_GEMM_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.GROUPED_GEMM_VERSION || 'v0.3.0' }}
+      GROUPED_GEMM_VERSION: ${{ github.event_name == 'release' && github.ref_name || (github.event_name == 'workflow_dispatch' && inputs.GROUPED_GEMM_VERSION || 'v0.3.0') }}
 
     strategy:
       fail-fast: false
@@ -68,6 +70,8 @@ jobs:
 
       - name: Install uv
         uses: astral-sh/setup-uv@6b9c6063abd6010835644d4c2e1bef4cf5cd0fca # v6
+        with:
+          enable-cache: false
 
       - name: Set CUDA and PyTorch versions
         run: |
@@ -110,6 +114,7 @@ jobs:
             MATRIX_TORCH_VERSION=${{ env.MATRIX_TORCH_VERSION }}
             MATRIX_PYTHON_VERSION=${{ env.MATRIX_PYTHON_VERSION }}
             TORCH_CUDA_ARCH_LIST="8.0;8.6;9.0;10.0"
+            GROUPED_GEMM_CUTLASS="1"
             GROUPED_GEMM_FORCE_CXX11_ABI=${{ matrix.cxx11_abi }}
           CIBW_SKIP: "*musllinux*"
           CIBW_REPAIR_WHEEL_COMMAND_LINUX: "auditwheel repair -w /tmp/cibuildwheel/repaired_wheel {wheel} --exclude libcuda.so --exclude libcuda.so.1 --exclude libc10.so --exclude libc10_cuda.so --exclude libtorch.so --exclude libtorch_python.so --exclude libtorch_cpu.so --exclude libtorch_cuda.so --exclude libtorch_cuda_cpp.so --exclude libtorch_cuda_cu.so --exclude libcudart.so.11 --exclude libcudart.so.12 --exclude libcudart.so.11.0 --exclude libcudart.so.12.0 --exclude libcurand.so.10 --exclude libcufile_rdma.so --exclude libcufile_rdma.so.1 --exclude libcufile.so.1 --exclude libcufile.so.0 --exclude libcufile.so"
@@ -131,7 +136,16 @@ jobs:
           ls dist
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'release'
         with:
           name: ${{env.wheel_name}}
           path: dist/${{env.wheel_name}}
           if-no-files-found: error
+
+      - name: Upload wheels to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@6cbd405e2c4e67a21c47fa9e383d020e4e28b836 # v2
+        with:
+          files: ./dist/*.whl
+          tag_name: ${{ github.ref_name }}
+          append_body: true
