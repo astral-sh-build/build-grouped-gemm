@@ -1,1 +1,1 @@
-# build-deep-gemm
+# build-grouped-gemm
