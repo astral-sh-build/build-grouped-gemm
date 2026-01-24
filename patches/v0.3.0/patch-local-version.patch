@@ -1,0 +1,23 @@
+diff --git a/setup.py b/setup.py
+index 1234567..abcdefg 100644
+--- a/setup.py
++++ b/setup.py
+@@ -54,9 +54,17 @@ extra_deps = {}
+ extra_deps['dev'] = [
+     'absl-py',
+ ]
+
+ extra_deps['all'] = set(dep for deps in extra_deps.values() for dep in deps)
+
++# Auto-generate local version from CUDA and PyTorch versions.
++version = "0.3.0"
++cuda_version = torch.version.cuda
++torch_version = ".".join(torch.__version__.split(".")[:2])
++if cuda_version:
++    version = f"{version}+cu.{cuda_version}.torch.{torch_version}"
++
+ setup(
+     name="grouped_gemm",
+-    version="0.3.0",
++    version=version,
+     author="Trevor Gale",
