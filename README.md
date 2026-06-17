@@ -10,11 +10,11 @@ version. Each wheel has a local version suffix that identifies the CUDA, PyTorch
 was built against, such as `grouped-gemm==0.3.0+cu12.8.0torch2.7.1cxx11abiTRUE`, and requires the
 matching PyTorch release.
 
-Pre-built wheels are available on [Astral's GPU indexes](https://pub-ca5ccdc72d7a4f9e9f2af5929bdf5083.r2.dev/index.html).
+Pre-built wheels are available on [Astral's GPU indexes](https://wheels.astralshosted.com/index.html).
 For example, to install a CUDA 12.8 build:
 
 ```console
-$ uv add grouped-gemm --index astral-cu128=https://pub-ca5ccdc72d7a4f9e9f2af5929bdf5083.r2.dev/simple/cu128/
+$ uv add grouped-gemm --index astral-cu128=https://wheels.astralshosted.com/simple/cu128/
 ```
 
 This configures the index and uses it as the source for `grouped-gemm`:
@@ -25,13 +25,13 @@ grouped-gemm = { index = "astral-cu128" }
 
 [[tool.uv.index]]
 name = "astral-cu128"
-url = "https://pub-ca5ccdc72d7a4f9e9f2af5929bdf5083.r2.dev/simple/cu128/"
+url = "https://wheels.astralshosted.com/simple/cu128/"
 ```
 
 Or, with `uv pip`:
 
 ```console
-$ uv pip install --index https://pub-ca5ccdc72d7a4f9e9f2af5929bdf5083.r2.dev/simple/cu128/ grouped-gemm
+$ uv pip install --index https://wheels.astralshosted.com/simple/cu128/ grouped-gemm
 ```
 
 ## Supported versions
