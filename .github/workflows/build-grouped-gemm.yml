@@ -67,7 +67,7 @@ jobs:
           if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
             TAG="${INPUTS_RELEASE_TAG}"
             # Remove -rN suffix if present
-            GROUPED_GEMM_VERSION=$(printf '%s\\n' "${TAG}" | sed -E 's/-r[0-9]+$//')
+            GROUPED_GEMM_VERSION=$(sed -E 's/-r[0-9]+$//' <<<"${TAG}")
           else
             GROUPED_GEMM_VERSION="v0.3.0"
           fi
