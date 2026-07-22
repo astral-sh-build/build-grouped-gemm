@@ -6,9 +6,8 @@ Python, PyTorch, CUDA, and CPU architectures.
 ## Installation
 
 Following the PyTorch convention, artifacts are published to a separate index for each CUDA
-version. Each wheel has a local version suffix that identifies the CUDA, PyTorch, and C++ ABI it
-was built against, such as
-`grouped-gemm==0.3.0+cu.12.8.torch.2.7.cu12.8.0torch2.7.1cxx11abiTRUE`, and requires the matching
+version. Each wheel has a local version suffix that identifies the CUDA and PyTorch versions it
+was built against, such as `grouped-gemm==0.3.0+cu.12.8.torch.2.7`, and requires the matching
 PyTorch release.
 
 Pre-built wheels are available on [Astral's GPU indexes](https://wheels.astral.sh/index.html).
